@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07101d" />
+    <title>Aegis: Skyline</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <div id="viewport" aria-label="3D city game"></div>
+      <div class="vignette"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-name">AEGIS <span>PROTOCOL</span></div>
+            <div class="brand-sub">MANHATTAN DEFENSE NETWORK</div>
+          </div>
+        </div>
+        <div class="status">
+          <span class="live-dot"></span>
+          <span>NEW YORK CITY</span>
+          <span class="status-divider"></span>
+          <span id="clock">09:41:06</span>
+          <button id="pause-button" class="pause-button" aria-label="Pause mission">Ⅱ</button>
+        </div>
+      </header>
+
+      <section class="mission">
+        <div class="eyebrow"><span class="target-icon">◎</span> ACTIVE OPERATION</div>
+        <h1>SKYLINE<br /><span>DEFENDER</span></h1>
+        <div class="mission-line"></div>
+        <div class="mission-copy">HOSTILE SIGNATURES DETECTED<br />MIDTOWN · MANHATTAN</div>
+        <div class="wave-label">THREAT LEVEL <strong id="threat-level">01</strong></div>
+      </section>
+
+      <section class="combat-hud">
+        <div class="hud-heading"><span>SUIT STATUS</span><span class="hud-live">● ONLINE</span></div>
+        <div class="health-row">
+          <div class="health-icon">+</div>
+          <div class="health-info">
+            <div class="health-label"><span>ARMOR INTEGRITY</span><strong id="health-value">100%</strong></div>
+            <div class="meter"><div id="health-bar" class="meter-fill health-fill"></div></div>
+          </div>
+        </div>
+        <div class="energy-row">
+          <div class="energy-icon">ϟ</div>
+          <div class="health-info">
+            <div class="health-label"><span>ARC CANNON CHARGE</span><strong>READY</strong></div>
+            <div class="meter"><div class="meter-fill energy-fill"></div></div>
+          </div>
+        </div>
+        <div class="enemy-count"><span>HOSTILES NEUTRALIZED</span><strong id="kills">00</strong></div>
+      </section>
+
+      <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+
+      <section id="intro" class="intro">
+        <div class="intro-card">
+          <div class="intro-kicker"><span class="live-dot"></span> AEGIS SYSTEMS // BUILD 1.0</div>
+          <h2>THE CITY<br />NEEDS YOU.</h2>
+          <p>Hostile units are moving through Manhattan. Take to the skies and clear the streets.</p>
+          <button id="start-button"><span>DEPLOY SUIT</span><b>↗</b></button>
+          <div class="intro-foot">THIRD-PERSON FLIGHT COMBAT <span>·</span> NEW YORK, NY</div>
+        </div>
+      </section>
+
+      <section id="pause" class="pause hidden">
+        <div class="pause-card">
+          <div class="eyebrow">AEGIS SYSTEMS // STANDBY</div>
+          <h2>MISSION<br /><span>PAUSED</span></h2>
+          <p>Click to return to the city.</p>
+          <button id="resume-button">RESUME MISSION <b>↗</b></button>
+        </div>
+      </section>
+
+      <div class="controls">
+        <div class="control"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>FLIGHT</span></div>
+        <div class="control"><kbd>SPACE</kbd><span>ASCEND</span></div>
+        <div class="control"><kbd>SHIFT</kbd><span>AFTERBURNER</span></div>
+        <div class="control"><kbd>LMB</kbd><span>PLASMA FIRE</span></div>
+        <div class="control"><kbd>MOUSE</kbd><span>LOOK</span></div>
+      </div>
+
+      <div id="look-pad" class="look-pad" aria-label="Drag to look around">
+        <span>DRAG TO LOOK</span>
+      </div>
+      <div class="touch-stick" aria-label="Flight joystick">
+        <div class="stick-ring"><div id="stick-knob" class="stick-knob"></div></div>
+        <span>FLIGHT</span>
+      </div>
+      <div class="touch-actions">
+        <button id="ascend-button" class="touch-button vertical-button" aria-label="Ascend">▲</button>
+        <button id="descend-button" class="touch-button vertical-button" aria-label="Descend">▼</button>
+        <button id="boost-button" class="touch-button boost-button" aria-label="Afterburner">BOOST</button>
+        <button id="fire-button" class="touch-button fire-button" aria-label="Fire plasma cannon">FIRE</button>
+      </div>
+
+      <div class="coordinates"><span>SUIT CAM</span><span id="coords">40.7549° N&nbsp; 73.9840° W</span></div>
+    </main>
+    <script type="module" src="./src/game.js"></script>
+  </body>
+</html>
